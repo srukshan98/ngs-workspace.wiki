@@ -1,1 +1,1 @@
-Welcome to the ngs-workspace wiki!
+Welcome to the Angular Smart Workspace wiki!
