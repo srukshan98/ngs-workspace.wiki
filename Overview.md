@@ -2,6 +2,8 @@ The `NgsWorkspace` service can be used to open workspaces with Material Design s
 
 ![Sample Image](https://drive.google.com/uc?export=download&id=1kB_dhSB-bXnL5b0VMsVTUVdiOWCWrvT6)
 
+### [Demo Link](https://stackblitz.com/github/srukshan98/ngs-workspace-sample)
+
 The `NgsWorkspaceModule` should be added to the app module with optional default configuration.
 
 ```
@@ -15,12 +17,6 @@ The `NgsWorkspaceModule` should be added to the app module with optional default
   ],
 })
 export class AppModule { }
-```
-
-The workspace component should be added to a top level component template. `eg. app.component.html`
-
-```
-<ngs-workspace></ngs-workspace>
 ```
 
 A workspace is opened by calling the open method with a component to be loaded and an optional config object. The open method will return an instance of NgsWorkspaceTabRef:
@@ -77,4 +73,33 @@ import {WORKSPACE_DATA} from 'ngs-workspace';
 export class YourWorkspaceTab {
   constructor(@Inject(WORKSPACE_DATA) public data: {name: string}) { }
 }
+```
+
+### Handling Errors Globally
+
+```
+this.workspace.emitErrors.subscribe((err: WorkspaceErrorModel) => {
+  if (err.message) {
+    this.snackBar.open(err.message);
+  }
+});
+```
+
+### Adding Custom header to workspace
+
+Add this to any html template in your project
+
+```
+<div *ngsWorkspaceHeader class="header">
+  Workspace
+  <div class="close-btn" ngsWorkspaceClose>
+    <mat-icon>login</mat-icon>
+  </div>
+</div>
+```
+
+or attach the template Reference or Component to workspace service to dynamically set the header
+
+```
+this.workspace.attachHeader(header);
 ```
